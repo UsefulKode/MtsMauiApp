@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:dto ="clr-namespace:MtsMauiApp.DTOs"
+             xmlns:items="clr-namespace:MtsMauiApp.Items"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MtsMauiApp.MainPage"
+             Title="Каталог телефонов МТС">
+
+    <Grid RowDefinitions="Auto, *, Auto" BackgroundColor="#F5F5F5">
+
+        <!-- 1. ПОИСК (ВЕРХ) -->
+        <SearchBar x:Name="SearchProduct" 
+               Grid.Row="0"
+               Placeholder="Поиск модели или бренда..." 
+               TextChanged="OnSearchTextChanged" 
+               Margin="10,5"/>
+
+        <!-- 2. СПИСОК ТОВАРОВ (ЦЕНТР - ПРОКРУЧИВАЕТСЯ) -->
+        
+        <CollectionView x:Name="ProductList" SelectionMode="None" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="dto:ShortProductDTO">
+
+                    <!-- Заменяем Frame на Border -->
+                    <Border Margin="5" 
+                    Padding="10" 
+                    BackgroundColor="White"
+                    StrokeThickness="0">
+                        <!-- Настройка скругления углов (15 единиц) -->
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+
+                        <!-- Добавляем тень -->
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1" />
+                        </Border.Shadow>
+
+                        <!-- Обработчик нажатия на всю карточку -->
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProductSelected" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="100, *" RowDefinitions="Auto, Auto, Auto">
+
+                            <!-- Картинка (Красный квадрат в вашей схеме) -->
+                            <Image Grid.RowSpan="3" Grid.Column="0"
+                           Source="{Binding ImageUrl}"
+                           Aspect="AspectFit"
+                           HeightRequest="90" WidthRequest="90"
+                           Margin="0,0,10,0" />
+
+                            <!-- Бренд + Модель (Голубая полоса) -->
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="5">
+                                <Label Text="{Binding BrandName}" 
+                               FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                                <Label Text="{Binding Model}" 
+                               FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                            </HorizontalStackLayout>
+
+                            <!-- Цена (Зеленая полоса) -->
+                            <Label Grid.Row="1" Grid.Column="1"
+                           Text="{Binding Price, StringFormat='{0:N0} ₽'}"
+                           FontSize="16" TextColor="Black"
+                           Margin="0,5,0,0" />
+
+                            <!-- Склад (Серенькая полосочка снизу-справа) -->
+                            <Label Grid.Row="2" Grid.Column="1"
+                           Text="{Binding Stock, StringFormat='На складе: {0}'}"
+                           FontSize="12" TextColor="Gray"
+                           HorizontalOptions="End" VerticalOptions="End" />
+                        </Grid>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 3. КНОПКИ КАТЕГОРИЙ (НИЗ - ВСЕГДА НА МЕСТЕ) -->
+
+        <Border Grid.Row="2" 
+        Padding="5,10" 
+        BackgroundColor="White" 
+        Stroke="#E0E0E0" 
+        StrokeThickness="1"
+        VerticalOptions="End">
+
+            <!-- ScrollView позволяет листать кнопки, если они не влезают -->
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="8" Padding="5">
+                    <Button Text="Смартфоны" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Аксессуары" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Планшеты" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Часы" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Наушники" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Ноутбуки" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Телевизоры" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Чехлы" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Стекла/Пленки" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Повербанки" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Зарядки" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Адаптеры" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Флешки" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                    <Button Text="Тарифы" Clicked="OnCategoryClicked" Style="{StaticResource Secondary}" HeightRequest="40"/>
+                </HorizontalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>
